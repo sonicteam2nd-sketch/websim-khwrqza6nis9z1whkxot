@@ -1,0 +1,317 @@
+/* Button, Slider, and Control styles */
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  background-color: #8B0000;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 600;
+  max-width: 90%;
+}
+
+body.dark-mode button {
+  background-color: #660000;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+button:hover {
+  background-color: #43A047;
+  transform: translateY(-2px);
+  box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode button:hover {
+  background-color: #66BB6A;
+}
+
+#help-button,
+#dark-mode-toggle,
+#vault-button,
+#modifiers-button,
+#other-projects-button {
+  position: absolute;
+  top: 30px;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background-color: #330000;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#help-button {
+    right: 20px;
+}
+
+#dark-mode-toggle {
+    right: 90px;
+    font-size: 20px;
+}
+
+#vault-button {
+    right: 145px;
+    font-size: 20px;
+}
+
+#modifiers-button {
+    right: 200px;
+    font-size: 20px;
+}
+
+#other-projects-button {
+  right: 255px; /* Adjust position */
+  font-size: 20px;
+}
+
+
+body.dark-mode #help-button,
+body.dark-mode #dark-mode-toggle,
+body.dark-mode #vault-button,
+body.dark-mode #modifiers-button,
+body.dark-mode #other-projects-button {
+  background-color: #81C784;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+#help-button:hover,
+#dark-mode-toggle:hover,
+#vault-button:hover,
+#modifiers-button:hover,
+#other-projects-button:hover {
+  background-color: #43A047;
+  transform: translateY(-1px);
+}
+
+body.dark-mode #help-button:hover,
+body.dark-mode #dark-mode-toggle:hover,
+body.dark-mode #vault-button:hover,
+body.dark-mode #modifiers-button:hover,
+body.dark-mode #other-projects-button:hover {
+  background-color: #66BB6A;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #4CAF50;
+  border-radius: 6px;
+  background-color: #f0f4f8;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-mode input[type="checkbox"] {
+  border-color: #81C784;
+  background-color: #3a3a4c;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  background-size: 70%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body.dark-mode input[type="checkbox"]:checked {
+  background-color: #81C784;
+  border-color: #81C784;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+}
+
+#length-controls {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  margin-bottom: 5px; /* Reduced margin to bring the counter closer */
+  color: #ff3333;
+  font-weight: 600;
+  text-shadow: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+body.dark-mode #length-controls {
+  color: #81C784;
+  text-shadow: none;
+}
+
+#word-count-display {
+  margin-top: 5px; /* Added margin to position it below the slider */
+  margin-bottom: 25px; /* Increased space between counter and next button */
+  color: #555;
+  font-weight: 500;
+  text-shadow: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+body.dark-mode #word-count-display {
+  color: #aaa;
+  text-shadow: none;
+}
+
+#length-slider {
+  width: 300px;
+  margin: 0 15px;
+  appearance: none;
+  height: 6px;
+  background: #ccc;
+  outline: none;
+  opacity: 0.7;
+  transition: opacity .2s, background 0.3s ease;
+  border-radius: 3px;
+}
+
+body.dark-mode #length-slider {
+  background: #555;
+}
+
+#length-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4CAF50;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode #length-slider::-webkit-slider-thumb {
+  background: #81C784;
+}
+
+#length-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4CAF50;
+  cursor: pointer;
+   transition: background 0.3s ease;
+   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode #length-slider::-moz-range-thumb {
+   background: #81C784;
+}
+
+/* Style for the new Select All Characters button */
+#select-all-characters {
+    margin-top: 20px; /* Adjusted margin top to place it below generate button */
+    margin-bottom: 30px; /* Keep some space below the button */
+}
+
+/* New Story Mode Controls */
+#modes-controls {
+    width: 90%;
+    max-width: 700px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* New Length Controls Container */
+#length-controls-container {
+    width: 90%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px; /* Added margin to push it down from modes control */
+}
+
+#manual-length-input-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+body.dark-mode #manual-length-input-container {
+    color: #81C784;
+}
+
+#manual-length-input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 120px;
+    text-align: center;
+    font-size: 16px;
+    background-color: #f9f9f9;
+    color: #333;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-mode #manual-length-input {
+    background-color: #3a3a4c;
+    color: #e0e0e0;
+    border-color: #555;
+}
+
+.mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #ff0000;
+}
+
+body.dark-mode .mode-toggle {
+    color: #81C784;
+}
+
+/* Styling for interactive choices in output */
+.interactive-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #ccc;
+}
+
+body.dark-mode .interactive-choices {
+    border-top-color: #444;
+}
+
+.choice-button {
+    padding: 10px 15px;
+    font-size: 16px;
+    width: 100%;
+}
+
+#redemption-button {
+  margin-top: 50px;
+  margin-bottom: 30px;
+  background-color: #222;
+  color: #777;
+  font-size: 14px;
+  padding: 10px 20px;
+  border: 1px solid #333;
+  box-shadow: none;
+  text-decoration: none;
+  display: inline-block;
+}
+
+#redemption-button:hover {
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.5);
+}

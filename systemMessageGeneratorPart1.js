@@ -1,0 +1,154 @@
+import { modifierApplicationMapPart1 } from './modifierApplicationMapPart1.js';
+import { modifierApplicationMapPart2 } from './modifierApplicationMapPart2.js';
+import { modifierApplicationMapPart3 } from './modifierApplicationMapPart3.js';
+import { modifierApplicationMapPart4 } from './modifierApplicationMapPart4.js';
+import { modifierApplicationMapPart5 } from './modifierApplicationMapPart5.js';
+import { modifierApplicationMapPart6 } from './modifierApplicationMapPart6.js'; // Import new map part
+import { modifierApplicationMapPart7 } from './modifierApplicationMapPart7.js';
+
+import { modifiers } from './modifierList.js'; // Import the full modifier list
+
+// Consolidate modifier application logic into a single object for clarity
+const modifierApplicationMap = {
+  ...modifierApplicationMapPart1,
+  ...modifierApplicationMapPart2,
+  ...modifierApplicationMapPart3,
+  ...modifierApplicationMapPart4,
+  ...modifierApplicationMapPart5,
+  ...modifierApplicationMapPart6, // Add new map part
+  ...modifierApplicationMapPart7,
+};
+
+export function getModifierInstructions(selectedModifiers, checkedCharacters, selectedCharactersData, werewolfCharacterName, inanimateCharacters) {
+  
+  // --- Start of How Unfortunate Logic ---
+  let tempSelectedModifiers = [...selectedModifiers];
+  
+  if (tempSelectedModifiers.includes("How Unfortunate")) {
+    const HIDDEN_HOPE_UNLOCK_KEY = 'hiddenHopeUnlocked';
+    // Access localStorage directly as this runs in the browser environment
+    const isHiddenHopeUnlocked = localStorage.getItem(HIDDEN_HOPE_UNLOCK_KEY) === 'true';
+    
+    // Define modifiers to exclude from the random pool
+    const excludedIds = new Set(tempSelectedModifiers);
+    excludedIds.add('x2'); 
+    
+    // Character-specific or Meta modifiers that shouldn't be randomly activated to avoid validation/logic errors
+    const excludedForRandom = new Set([
+        "Crazed Gunman", "Soft Wenda", "Lazy Tunner", "Mortuus Vivus", "De-Slangified", 
+        "Oops", "Rust Away", "Radder", "Pinkiwave", "One by one", "FURWAKCX", 
+        "Silly Simon!", "Bygone Golden Boy", "Oren Voorhees", "Broken Up", "DustTunner", 
+        "Episode Brud", "Were-trouble", "How Unfortunate", "Bad Failsons",
+        // Death/Subplot Overrides/Format Overrides (Expanded for robustness):
+        "Twist Ending", "Bizarre", "Ruthless AI", "Me When The Home Is Infact Stuck",
+        "Grave Mistake", "Hey Guys Its Me Charlie", "K.A.T", "What You Deserve", 
+        "Deserved Justice", "NOOOOOOOO", "Aw- HUH?!?", "Immortals Curse",
+    ]);
+
+    let availableModifiers = modifiers
+        .filter(mod => {
+            const isSelected = excludedIds.has(mod.name);
+            const isExcluded = excludedForRandom.has(mod.name);
+            const isHiddenAndLocked = (mod.id === 'modifier-hidden-hope' && !isHiddenHopeUnlocked);
+            return !isSelected && !isExcluded && !isHiddenAndLocked;
+        })
+        .map(mod => mod.name);
+
+    if (availableModifiers.length > 0) {
+      const randomIndex = Math.floor(Math.random() * availableModifiers.length);
+      const randomlyActivatedModifier = availableModifiers[randomIndex];
+      
+      // Inject the random modifier into the temporary list for instruction generation
+      tempSelectedModifiers.push(randomlyActivatedModifier);
+      
+      // Use a special marker in the list to identify it later when applying the How Unfortunate instruction
+      tempSelectedModifiers.push(`RANDOM_MODIFIER_${randomlyActivatedModifier}`);
+    }
+  }
+  
+  const finalSelectedModifiers = tempSelectedModifiers;
+  // --- End of How Unfortunate Logic ---
+  
+  
+  let modifierInstructions = "";
+
+  const hasX2 = finalSelectedModifiers.includes("x2");
+
+  // Handle character-specific modifiers directly first, as they often have custom text or conditions
+  if (finalSelectedModifiers.includes("Crazed Gunman") && checkedCharacters.includes("Tunner")) {
+    modifierInstructions += " Tunner should go completely insane and shoot wildly at anything, acting very unlike his usual character.";
+  }
+  if (finalSelectedModifiers.includes("Were-trouble")) {
+    if (werewolfCharacterName) {
+      modifierInstructions += ` One of the selected characters, specifically ${werewolfCharacterName}, is a werewolf. During the day, they have a visible bite mark. At night, they transform into a dangerous werewolf that can infect others by biting them, turning them into werewolves as well. Integrate this transformation and potential infection into the plot.`;
+    } else {
+      modifierInstructions += ` The 'Were-trouble' effect is selected, but no suitable werewolf character was chosen. This effect will be ignored.`;
+    }
+  }
+
+  // --- Start: Combined Gore/Bloodshed Check ---
+  const hasGorefest = finalSelectedModifiers.includes("Gorefest");
+  const hasBloodshed = finalSelectedModifiers.includes("BLOODSHED");
+  let suppressGoreAndBloodshed = false;
+
+  if (hasGorefest && hasBloodshed) {
+    // Generate instruction for combined effect
+    modifierInstructions += modifierApplicationMap["BloodshedGorefestCombined"](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData);
+    suppressGoreAndBloodshed = true;
+  }
+  // --- End: Combined Gore/Bloodshed Check ---
+
+  // Iterate through all possible base modifiers (by extracting base names from the map keys)
+  const baseModifierNames = new Set(Object.keys(modifierApplicationMap).map(name => name.replace("X2", "")));
+  
+  // Array to store instructions for random modifier and How Unfortunate itself
+  let randomAndUnfortunateInstructions = [];
+
+  for (const baseModifierName of baseModifierNames) {
+    if (baseModifierName === "Crazed Gunman" || baseModifierName === "Were-trouble") {
+        // These are handled above or have specific conditions.
+        continue;
+    }
+    
+    // Suppression check:
+    if (suppressGoreAndBloodshed && (baseModifierName === "Gorefest" || baseModifierName === "BLOODSHED" || baseModifierName === "BloodshedGorefestCombined")) {
+        continue;
+    }
+    
+    const hasBaseModifier = finalSelectedModifiers.includes(baseModifierName) || finalSelectedModifiers.includes(`RANDOM_MODIFIER_${baseModifierName}`);
+    const hasX2Version = hasX2 && finalSelectedModifiers.includes(baseModifierName) && modifierApplicationMap[`${baseModifierName}X2`];
+    const isRandomlyActivated = finalSelectedModifiers.includes(`RANDOM_MODIFIER_${baseModifierName}`);
+    const isHowUnfortunate = baseModifierName === "How Unfortunate";
+
+    if (!hasBaseModifier && !hasX2Version && !isHowUnfortunate) {
+        continue;
+    }
+
+    let instruction = '';
+
+    // Prioritize X2 version if available and selected
+    if (hasX2Version) {
+      // Note: We use the existing logic for the Coconut Mall! name structure since the key is built correctly.
+      instruction = modifierApplicationMap[`${baseModifierName}X2`](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData, hasX2);
+    } else if (hasBaseModifier && modifierApplicationMap[baseModifierName]) {
+      instruction = modifierApplicationMap[baseModifierName](finalSelectedModifiers, checkedCharacters, inanimateCharacters, selectedCharactersData);
+    }
+
+    if (instruction) {
+      if (isHowUnfortunate || isRandomlyActivated) {
+          randomAndUnfortunateInstructions.push(instruction);
+      } else {
+          // Normal modifier instruction
+          modifierInstructions += instruction;
+      }
+    }
+  }
+
+  // Append the How Unfortunate instruction block last, if present
+  if (randomAndUnfortunateInstructions.length > 0) {
+      modifierInstructions += randomAndUnfortunateInstructions.join('');
+  }
+
+
+  return modifierInstructions;
+}

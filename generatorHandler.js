@@ -1,0 +1,230 @@
+import {
+  getSelectedCharactersWithDescriptions,
+  inanimateCharacters,
+  allCapsCharacters,
+} from './characterHandler.js';
+import {
+  getSelectedModifiers,
+  getStoryModeConfigs,
+} from './modifierHandler.js';
+import { validateModifiers } from './modifierValidation.js';
+import { isStoryModeEnabled } from './storyModeHandler.js';
+
+// New import for system message generation
+import { generateSystemMessage } from './systemMessageGeneratorPart3.js';
+// Import interactive logic from the new file
+import { 
+    initializeInteractiveSession, 
+    renderInteractiveStory, 
+    isCurrentSessionInteractive,
+    setIsInteractiveSessionActive, // Import the setter for session status
+    isGenerationInProgress, // Import the getter function
+    setGenerationInProgress, // Import the setter function for error cleanup
+    getNarrativeContentFromHistory,
+    clearConversationHistory, // NEW IMPORT for state cleanup
+    getConversationHistory, // NEW IMPORT for history
+    pushToConversationHistory // NEW IMPORT for history modification
+} from './interactiveHandler.js';
+
+
+/**
+ * Sets up the event listener for the script generation button.
+ * @param {HTMLTextAreaElement} promptInput - The main prompt textarea element.
+ * @param {HTMLTextAreaElement} specificInclusionInput - The specific inclusion textarea element.
+ * @param {HTMLButtonElement} generateButton - The generate script button element.
+ * @param {HTMLDivElement} outputDiv - The output div element.
+ * @param {HTMLInputElement} lengthSlider - The length slider element.
+ * @param {HTMLButtonElement} saveScriptButton - The save script button element.
+ * @param {HTMLInputElement} manualLengthInput - The manual word count input element.
+ */
+export function setupGenerator(promptInput, specificInclusionInput, generateButton, outputDiv, lengthSlider, saveScriptButton, manualLengthInput) {
+  generateButton.addEventListener('click', async () => {
+    // Check global lock
+    if (isGenerationInProgress()) return;
+
+    // Lock the generation process
+    setGenerationInProgress(true);
+
+    try {
+      // Hide save button initially
+      saveScriptButton.style.display = 'none';
+      outputDiv.innerHTML = ''; // Clear existing output
+
+      const prompt = promptInput.value;
+      const specificInclusion = specificInclusionInput.value; // NEW: Get specific inclusion instruction
+
+      if (!prompt) {
+        outputDiv.textContent = 'Please enter a prompt.';
+        return;
+      }
+
+      const selectedCharactersData = getSelectedCharactersWithDescriptions();
+      const checkedCharacters = selectedCharactersData.map(char => char.name);
+
+      if (checkedCharacters.length < 2) {
+        outputDiv.textContent = 'Please select at least two or more characters.';
+        return;
+      }
+
+      // 1. Determine Target Word Count Range
+      let targetWordCount = parseInt(manualLengthInput.value, 10);
+      const minWordCount = 5000;
+      const maxWordCount = 100000;
+
+      if (isNaN(targetWordCount) || targetWordCount < minWordCount) {
+        targetWordCount = minWordCount;
+      } else if (targetWordCount > maxWordCount) {
+        targetWordCount = maxWordCount;
+      }
+
+      const rangeDelta = 500;
+      const lowerBound = Math.max(minWordCount, targetWordCount - rangeDelta);
+      const upperBound = Math.min(maxWordCount, targetWordCount + rangeDelta);
+      const wordCountRange = `${Math.round(lowerBound)}-${Math.round(upperBound)}`;
+
+      const selectedModifiers = getSelectedModifiers();
+      const storyModeConfigs = getStoryModeConfigs();
+
+      const validationError = validateModifiers(selectedModifiers, checkedCharacters);
+      if (validationError) {
+        outputDiv.textContent = validationError;
+        return;
+      }
+
+      // 2. Handle Werewolf Logic
+      let werewolfCharacterName = null;
+      const hasWereTrouble = selectedModifiers.includes("Were-trouble");
+      if (hasWereTrouble) {
+        const nonImmuneSelectedCharacters = checkedCharacters.filter(name => !inanimateCharacters.has(name));
+        const promptLower = prompt.toLowerCase();
+        for (const charName of nonImmuneSelectedCharacters) {
+          if (promptLower.includes(charName.toLowerCase())) {
+            werewolfCharacterName = charName;
+            break;
+          }
+        }
+        if (!werewolfCharacterName && nonImmuneSelectedCharacters.length > 0) {
+          const randomIndex = Math.floor(Math.random() * nonImmuneSelectedCharacters.length);
+          werewolfCharacterName = nonImmuneSelectedCharacters[randomIndex];
+        } else if (!werewolfCharacterName && nonImmuneSelectedCharacters.length === 0) {
+          outputDiv.textContent = 'The "Were-trouble" modifier is selected, but none of the selected characters can become a werewolf.';
+          return;
+        }
+      }
+
+      // 3. Initialize Interactive Session (if applicable)
+      const interactiveSession = initializeInteractiveSession(
+        prompt,
+        specificInclusion,
+        checkedCharacters,
+        selectedCharactersData,
+        selectedModifiers,
+        wordCountRange,
+        werewolfCharacterName,
+        inanimateCharacters,
+        allCapsCharacters
+      );
+
+      if (interactiveSession.error) {
+        outputDiv.textContent = interactiveSession.error;
+        return;
+      }
+
+      let messagesToSend;
+      let isInteractiveMode = interactiveSession.isInteractive;
+      let systemMessage;
+
+      if (isInteractiveMode) {
+        messagesToSend = interactiveSession.initialMessages;
+        systemMessage = interactiveSession.initialMessages[0].content;
+      } else {
+        if (isCurrentSessionInteractive()) {
+          setIsInteractiveSessionActive(false);
+          clearConversationHistory();
+        }
+
+        systemMessage = generateSystemMessage(
+          checkedCharacters,
+          selectedCharactersData,
+          selectedModifiers,
+          wordCountRange,
+          werewolfCharacterName,
+          inanimateCharacters,
+          allCapsCharacters,
+          prompt,
+          specificInclusion,
+          false,
+          storyModeConfigs
+        );
+        messagesToSend = [{
+          role: "system",
+          content: systemMessage,
+        }, {
+          role: "user",
+          content: prompt,
+        }];
+      }
+
+      // 4. API Call and Rendering
+      outputDiv.textContent = 'Generating...';
+
+      const response = await websim.chat.completions.create({
+        messages: messagesToSend,
+        json: isInteractiveMode,
+      });
+
+      const data = response.content;
+
+      if (data) {
+        if (isInteractiveMode) {
+          pushToConversationHistory({ role: "assistant", content: data });
+          outputDiv.innerHTML = '';
+          renderInteractiveStory(outputDiv, data, saveScriptButton, lengthSlider, interactiveSession.storyModeConfigs);
+        } else {
+          outputDiv.innerHTML = `<pre>${data}</pre>`;
+          saveScriptButton.style.display = 'block';
+        }
+      } else {
+        outputDiv.textContent = 'Error generating script (empty response). Please try again.';
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      outputDiv.textContent = 'An error occurred during generation. Please try again.';
+    } finally {
+      setGenerationInProgress(false);
+    }
+  });
+}
+
+/**
+ * Sets up the event listener for saving the generated script as a TXT file.
+ * @param {HTMLDivElement} outputDiv - The output div element containing the script.
+ * @param {HTMLButtonElement} saveScriptButton - The save script button element.
+ */
+export function setupSaveScript(outputDiv, saveScriptButton) {
+  saveScriptButton.addEventListener('click', () => {
+    let scriptContent;
+    
+    if (isCurrentSessionInteractive() && getConversationHistory().length > 1) {
+        // If interactive mode was used and finished, reconstruct the clean script from history.
+        scriptContent = getNarrativeContentFromHistory();
+    } else {
+        // For non-interactive mode, use the direct text content (which should be clean <pre> data).
+        scriptContent = outputDiv.textContent;
+    }
+    
+    if (scriptContent && scriptContent !== 'Generating...' && scriptContent !== 'Please enter a prompt.' && scriptContent.trim().length > 0) {
+      const blob = new Blob([scriptContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sprunki_episode_script.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else {
+      alert('No script generated yet, or script content is empty/error message.');
+    }
+  });
+}

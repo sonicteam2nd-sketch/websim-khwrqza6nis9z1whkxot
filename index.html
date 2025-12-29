@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>EVIL sprunki episode genrator!!! (evil and nefarious)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="modes.css">
+  <link rel="stylesheet" href="controls.css">
+  <link rel="stylesheet" href="overlays.css">
+  <link rel="stylesheet" href="characters.css">
+  <link rel="stylesheet" href="output.css">
+  <link rel="stylesheet" href="loading.css">
+  <link rel="stylesheet" href="minigame.css">
+  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "mainCharacters": "/main-characters.js",
+      "otherCharacters": "/other-characters.js",
+      "katsCharacters": "/kats-characters.js",
+      "vaultCharacters/ultrakillCharacters": "/vaultCharacters/ultrakill-characters.js",
+      "vaultCharacters/tf2Characters": "/vaultCharacters/tf2-characters.js",
+      "vaultCharacters/otherVaultCharacters": "/vaultCharacters/other-vault-characters.js",
+      "selfmadeCharacters": "/selfmade-characters.js",
+      "./characterHandler.js": "/characterHandler.js",
+      "./darkMode.js": "/darkMode.js",
+      "./instructions.js": "/instructions.js",
+      "./vaultHandler.js": "/vaultHandler.js",
+      "./modifierHandler.js": "/modifierHandler.js",
+      "./script.js": "/script.js",
+      "./generatorHandler.js": "/generatorHandler.js",
+      "./systemMessageGeneratorPart1.js": "/systemMessageGeneratorPart1.js",
+      "./systemMessageGeneratorPart3.js": "/systemMessageGeneratorPart3.js",
+      "./modifierApplicationMapPart1.js": "/modifierApplicationMapPart1.js",
+      "./modifierApplicationMapPart2.js": "/modifierApplicationMapPart2.js",
+      "./modifierApplicationMapPart3.js": "/modifierApplicationMapPart3.js",
+      "./modifierApplicationMapPart4.js": "/modifierApplicationMapPart4.js",
+      "./modifierApplicationMapPart5.js": "/modifierApplicationMapPart5.js",
+      "./modifierApplicationMapPart6.js": "/modifierApplicationMapPart6.js",
+      "./modifierList.js": "/modifierList.js",
+      "./modifierListPart1.js": "/modifierListPart1.js",
+      "./modifierListPart2.js": "/modifierListPart2.js",
+      "./modifierListPart3.js": "/modifierListPart3.js",
+      "./modifierListPart4.js": "/modifierListPart4.js",
+      "./modifierListPart5.js": "/modifierListPart5.js",
+      "./modifierListPart6.js": "/modifierListPart6.js",
+      "./modifierListPart7.js": "/modifierListPart7.js",
+      "./modifierListPart8.js": "/modifierListPart8.js",
+      "./modifierListPart9.js": "/modifierListPart9.js",
+      "./modifierListPart10.js": "/modifierListPart10.js",
+      "./modifierListPart11.js": "/modifierListPart11.js",
+      "./modifierEffects.js": "/modifierEffects.js",
+      "./modifierEffectsPart1.js": "/modifierEffectsPart1.js",
+      "./modifierEffectsPart2.js": "/modifierEffectsPart2.js",
+      "modifierEffectsPart3": "./modifierEffectsPart3.js",
+      "./modifierEffectsPart4.js": "/modifierEffectsPart4.js",
+      "./modifierEffectsPart5.js": "/modifierEffectsPart5.js",
+      "./modifierEffectsPart6.js": "/modifierEffectsPart6.js",
+      "./modifierEffectsPart7.js": "/modifierEffectsPart7.js",
+      "./modifierEffectsPart8.js": "/modifierEffectsPart8.js",
+      "./modifierEffectsPart9.js": "/modifierEffectsPart9.js",
+      "./modifierEffectsPart10.js": "/modifierEffectsPart10.js",
+      "./modifierEffectsPart11.js": "/modifierEffectsPart11.js",
+      "./modifierEffectsPart11.js": "/modifierEffectsPart11.js",
+      "./modifierEffectsX2Part1.js": "/modifierEffectsX2Part1.js",
+      "./modifierEffectsX2Part2.js": "/modifierEffectsX2Part2.js",
+      "./modifierInstructions.js": "/modifierInstructions.js",
+      "./modifierValidation.js": "/modifierValidation.js",
+      "./validateCharacterRequirements.js": "/validateCharacterRequirements.js",
+      "./validateConflicts.js": "/validateConflicts.js",
+      "./otherProjectsHandler.js": "/otherProjectsHandler.js",
+      "./modifierApplicationMapPart5.js": "/modifierApplicationMapPart5.js",
+      "./modifierApplicationMapPart6.js": "/modifierApplicationMapPart6.js",
+      "./modifierEffectsPart9.js": "/modifierEffectsPart9.js",
+      "./storyModeHandler.js": "/storyModeHandler.js",
+      "./interactiveState.js": "/interactiveState.js",
+      "./interactiveNarrative.js": "/interactiveNarrative.js",
+      "./interactiveDeathHandler.js": "/interactiveDeathHandler.js",
+      "./interactiveRenderer.js": "/interactiveRenderer.js",
+      "./interactiveHandler.js": "/interactiveHandler.js",
+      "./minigame.js": "/minigame.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <h1 id="main-title">EVIL sprunki episode genrator!!! (evil and nefarious)</h1>
+  <div id="modifiers-button">🛠️</div>
+  <div id="vault-button">🔑</div> 
+  <div id="dark-mode-toggle">🌙</div>
+  <div id="help-button">?</div>
+  <div id="other-projects-button">🚖</div>
+
+  <textarea id="prompt" placeholder="Enter your episode prompt here..."></textarea>
+  
+  <textarea id="specific-inclusion-prompt" placeholder="Optional: Specify content you *specifically* want in the script (e.g., 'Make sure Wenda wears a silly hat and a scene involves a hot dog stand')."></textarea>
+
+  <div id="modes-controls">
+    <div id="story-mode-toggle" class="mode-toggle">
+        <input type="checkbox" id="story-mode-checkbox">
+        <label for="story-mode-checkbox">Story Mode (Interactive)</label>
+    </div>
+  </div>
+
+  <div id="length-controls-container">
+    <div id="length-controls">
+      <span>Short</span>
+      <input type="range" id="length-slider" min="0" max="100" value="50">
+      <span>Long</span>
+    </div>
+    <div id="manual-length-input-container">
+      <label for="manual-length-input">Target Word Count (Approx):</label>
+          <input type="number" id="manual-length-input" min="5000" max="100000" value="52500">
+    </div>
+  </div>
+  <span id="word-count-display">(52,500 Words)</span>
+
+  <button id="generate">Generate Episode Script</button>
+
+  <button id="super-randomizer">Super Randomizer</button>
+
+  <button id="select-all-characters">Select All Characters</button>
+
+  <div class="character-section" id="characters">
+    <h2>Characters</h2>
+    <input type="text" class="search-bar" placeholder="Search characters...">
+    <div class="character-list" id="character-list">
+    </div>
+  </div>
+  <div class="character-section" id="characters-from-other-mods">
+    <h2>Miscellaneous Characters</h2>
+     <input type="text" class="search-bar" placeholder="Search characters...">
+    <div class="character-list" id="character-list-other">
+    </div>
+  </div>
+  <div class="character-section">
+    <h2 style="color: #ff0000; border-bottom: none; text-align: center; display: block; cursor: default;">SORRY WE HAD TO REMOVE THIS SECTION BECAUSE ITS TOO EVIL</h2>
+  </div>
+  <div class="character-section" id="characters-kats">
+    <h2>KATS</h2>
+     <input type="text" class="search-bar" placeholder="Search characters...">
+    <div class="character-list" id="character-list-kats">
+    </div>
+  </div>
+   <div class="character-section" id="characters-vault">
+      <h2>Vault Characters</h2>
+      <input type="text" class="search-bar" placeholder="Search characters...">
+      <div class="character-list" id="character-list-vault">
+        <!-- Placeholder text is managed by characterHandler.js -->
+      </div>
+  </div>
+
+  <div class="character-section" id="characters-custom">
+    <h2>Custom Characters</h2>
+    <input type="text" class="search-bar" placeholder="Search custom characters...">
+    <div class="custom-character-input">
+      <input type="text" id="custom-character-name" placeholder="Character Name">
+      <textarea id="custom-character-description" placeholder="Character Description (e.g., 'a friendly robot who loves to dance. (he/him)')"></textarea>
+      <button id="add-custom-character">Add Custom Character</button>
+      <button id="remove-selected-custom-characters">Remove Selected Custom Characters</button>
+    </div>
+    <div class="character-list" id="character-list-custom">
+    </div>
+  </div>
+  
+  <h2 id="output-title">Generated Script</h2>
+  <div id="scroll-note">(Note: Scroll within the box below to view the full script)</div>
+
+  <div id="output"></div>
+
+  <button id="save-script" style="display: none; margin-top: 15px; margin-bottom: 20px;">Save Script (.txt)</button>
+
+  <a id="redemption-button" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">i dont want to be evil anymore....</a>
+
+  <div id="instructions-overlay">
+    <div id="instructions-box">
+      <button id="close-instructions">&times;</button>
+      <h2>Instructions</h2>
+      <p>Welcome to the Sprunki Episode Generator!</p>
+      <ul>
+        <li>Enter a prompt in the text area describing the episode you want to generate.</li>
+        <li>Select at least two or more characters from the lists below who you want to be in the episode. Use the search bars to find characters easily.
+          <ul>
+            <li><b>Characters:</b> The original Sprunki characters.</li>
+            <li><b>Miscellaneous Characters:</b> Characters that are either extras to the original Sprunki or from various Sprunki fan content.</li>
+            <li><b>RabieBubFan's Characters:</b> Original characters created by the generator's creator.</li>
+            <li><b>KATS:</b> Characters from the KATS mod.</li>
+            <li><b>Vault Characters:</b> Unlockable characters accessible via secret codes.</li>
+            <li><b>Custom Characters:</b> Characters you create yourself.</li>
+          </ul>
+        </li>
+        <li><strong>Story Mode (Interactive):</strong> If enabled via the checkbox above, the generated script will become an interactive story divided into parts. After each segment, you will receive choices that fundamentally affect the ongoing plot, allowing you to guide the narrative's direction.</li>
+        <li>Use the slider to adjust the desired length of the episode script (Short to Long).</li>
+        <li>Click the "Generate Episode Script" button.</li>
+        <li>The generated script will appear in the output box below.</li>
+        <li>Click the "🛠️" (Modifiers) button to open the Modifiers menu and apply various effects to your script. The Modifiers menu now includes two subsections:
+          <ul>
+            <li><b>General Modifiers:</b> These can drastically change the tone, style, and content of the generated script, adding unique twists like gore, musical numbers, or personality inversions. Be sure to check the description of each modifier for its specific effect and any character requirements!</li>
+            <li><b>Story Mode Configs:</b> These fine-tune the Interactive Story Mode experience (only effective if Story Mode is enabled):
+                <ul>
+                    <li><b>Specific Playable Character:</b> Toggle this on to select one active (and sentient) character you wish to "play as." When enabled, your choices dictate this character's actions and dialogue exclusively. If the selected character is not active in the main list, player control will be temporarily disabled for that run.</li>
+                    <li><b>Number Of Choices:</b> Use the slider to set how many distinct options (2 to 6) are presented to you after each segment of the interactive story.</li>
+                    <li><b>Enable Custom Choice:</b> Toggle this on to add a textbox allowing you to input your own custom action or dialogue, alongside the standard choices provided by the AI. This lets you guide the story in an unpredictable way.</li>
+                </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Click the "🔑" (Vault) button to open the Vault and unlock special characters with secret codes.</li>
+        <li>In the "Custom Characters" section, you can create and manage your own characters by providing a name and description.</li>
+      </ul>
+      <p>Have fun creating your own Sprunki episodes!</p>
+    </div>
+  </div>
+
+  <div id="vault-overlay">
+      <div id="vault-box">
+          <button id="close-vault">&times;</button>
+          <h2>The Vault</h2>
+          <p>Enter a secret code:</p>
+          <input type="text" id="vault-code-input" placeholder="Enter code here...">
+          <button id="vault-submit">Submit Code</button>
+          <div id="vault-message"></div>
+          <div id="recharge-section" style="display: none; margin-top: 10px; border: 1px dashed #ff0000; padding: 10px; border-radius: 8px; background: rgba(255,0,0,0.05);">
+              <p style="font-size: 0.8em; margin-bottom: 5px; color: #ff0000;">Uses exhausted? Play the Nefarious Minigame to earn back a use!</p>
+              <button id="start-minigame" style="width: 100%; font-size: 0.9em; padding: 8px;">Play 'Whack-A-Nice-Guy'</button>
+          </div>
+          <div id="vault-codes-section" class="collapsed">
+              <h3 id="toggle-vault-codes">Known Codes ▼</h3>
+              <div id="vault-codes-list">
+                  <!-- Codes will be dynamically loaded here by vaultHandler.js -->
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div id="modifiers-overlay">
+    <div id="modifiers-box">
+      <button id="close-modifiers">&times;</button>
+      <h2>Modifiers</h2>
+      <p>Toggle different effects to change the script:</p>
+      <input type="text" id="modifier-search-bar" placeholder="Search modifiers...">
+      <div id="modifiers-list">
+        <!-- Modifiers will be dynamically loaded here by modifierHandler.js -->
+      </div>
+    </div>
+  </div>
+
+  <div id="other-projects-overlay">
+    <div id="other-projects-box">
+      <button id="close-other-projects">&times;</button>
+      <h2>Other Projects</h2>
+      <p>Check out some of my other fun projects:</p>
+      <ul id="other-projects-list">
+        <!-- Project links will be dynamically loaded here -->
+      </ul>
+    </div>
+  </div>
+
+  <div id="loading-overlay">
+    <div class="loader"></div>
+    <p>Getting Funky...</p>
+  </div>
+
+  <div id="minigame-overlay">
+    <div id="minigame-box">
+        <button id="close-minigame">&times;</button>
+        <h2>Whack-A-Nice-Guy</h2>
+        <p id="minigame-instructions">Click 'The Nice Guy' 15 times in 15 seconds to recharge the 'iactuallywilldoit' code!</p>
+        <div id="minigame-stats">
+            <span>Score: <span id="minigame-score">0</span></span>
+            <span>Time: <span id="minigame-timer">15</span>s</span>
+        </div>
+        <div id="minigame-area">
+            <div id="nice-guy-target">😊</div>
+        </div>
+        <button id="begin-game-button">Start Game</button>
+    </div>
+  </div>
+
+  <div id="secret-qr-container">
+    <img src="cheese_qr.png" alt="Secret Cheese QR Code">
+    <span>SECRET CHEESE UNLOCKED</span>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+</html>

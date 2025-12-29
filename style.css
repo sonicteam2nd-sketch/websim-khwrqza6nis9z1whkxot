@@ -1,0 +1,273 @@
+body {
+  font-family: 'Inter', 'Arial', sans-serif; /* Adding 'Inter' if available, otherwise fallback */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 10px 40px; /* Increased top/bottom padding */
+  background: linear-gradient(135deg, #440000, #1a0000); /* Dark, nefarious red background */
+  color: #1a1a1a; /* Darker text */
+  position: relative;
+  /* Needed for positioning the help, tophat, and vault buttons */
+  min-height: 100vh;
+  /* Ensure body takes at least viewport height */
+  padding-bottom: 20px;
+  /* Add padding to make space below content */
+  transition: background-color 0.3s ease, color 0.3s ease, background 0.5s ease, transform 0.5s ease; /* Added background and transform transition */
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background: linear-gradient(135deg, #1e1e2f, #11111b); /* Dark, professional gradient */
+  color: #e0e0e0;
+}
+
+/* Red Mode Styles (Light Mode) */
+body.red-mode:not(.dark-mode) {
+  background: radial-gradient(circle at center, #F44336, #D32F2F); /* Stronger reddish gradient */
+}
+
+/* Red Mode Styles (Dark Mode) */
+body.dark-mode.red-mode {
+    background: radial-gradient(circle at center, #8B0000, #440000); /* Darker reddish gradient for dark mode */
+}
+
+/* Rainbow Mode Styles */
+body.rainbow-mode {
+  animation: rainbowBackground 5s infinite alternate;
+  background-size: 400% 400%; /* Needed for gradient animation */
+  color: #fff; /* Ensure contrast */
+}
+
+@keyframes rainbowBackground {
+  0% { background-position: 0% 50%; background: radial-gradient(circle at center, #FF0000, #FF7F00); }
+  16% { background-position: 25% 50%; background: radial-gradient(circle at center, #FF7F00, #FFFF00); }
+  33% { background-position: 50% 50%; background: radial-gradient(circle at center, #FFFF00, #00FF00); }
+  50% { background-position: 75% 50%; background: radial-gradient(circle at center, #00FF00, #0000FF); }
+  66% { background-position: 100% 50%; background: radial-gradient(circle at center, #0000FF, #4B0082); }
+  83% { background-position: 75% 50%; background: radial-gradient(circle at center, #4B0082, #9400D3); }
+  100% { background-position: 0% 50%; background: radial-gradient(circle at center, #9400D3, #FF0000); }
+}
+
+/* Upside Down Mode */
+body.upside-down-mode {
+    transform: rotate(180deg);
+}
+
+h1 {
+  color: #ff0000; /* Blood red title */
+  text-shadow: none;
+  margin-bottom: 25px;
+  font-size: 2.5em;
+  font-weight: 700;
+}
+
+body.dark-mode h1,
+body.dark-mode #linktext {
+  color: #81C784; /* Lighter accent for dark mode */
+  text-shadow: none;
+}
+
+textarea {
+  width: 90%;
+  max-width: 700px;
+  height: 120px;
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 17px;
+  background-color: #fff;
+  color: #333;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Soft shadow for lift */
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  overflow-y: auto; /* Ensure vertical scrolling for prompt input if content exceeds height */
+}
+
+body.dark-mode textarea {
+  background-color: #2b2b3a;
+  color: #e0e0e0;
+  border-color: #444;
+}
+
+textarea:focus {
+  border-color: #4CAF50;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.5); /* Soft shadow for lift */
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.dark-mode textarea:focus {
+   border-color: #81C784;
+   box-shadow: 0 4px 12px rgba(129, 199, 132, 0.5);
+}
+
+/* removed button { ... } */
+/* removed body.dark-mode button { ... } */
+/* removed button:hover { ... } */
+/* removed body.dark-mode button:hover { ... } */
+/* removed #help-button,
+#dark-mode-toggle,
+#vault-button,
+#modifiers-button,
+#other-projects-button { ... } */
+/* removed #help-button { ... } */
+/* removed #dark-mode-toggle { ... } */
+/* removed #vault-button { ... } */
+/* removed #modifiers-button { ... } */
+/* removed #other-projects-button { ... } */
+/* removed body.dark-mode #help-button,
+body.dark-mode #dark-mode-toggle,
+body.dark-mode #vault-button,
+body.dark-mode #modifiers-button,
+body.dark-mode #other-projects-button { ... } */
+/* removed #help-button:hover,
+#dark-mode-toggle:hover,
+#vault-button:hover,
+#modifiers-button:hover,
+#other-projects-button:hover { ... } */
+/* removed body.dark-mode #help-button:hover,
+body.dark-mode #dark-mode-toggle:hover,
+body.dark-mode #vault-button:hover,
+body.dark-mode #modifiers-button:hover,
+body.dark-mode #other-projects-button:hover { ... } */
+/* removed #instructions-overlay,
+#vault-overlay,
+#modifiers-overlay,
+#other-projects-overlay { ... } */
+/* removed #instructions-box,
+#vault-box,
+#modifiers-box,
+#other-projects-box { ... } */
+/* removed body.upside-down-mode #vault-box,
+body.upside-down-mode #other-projects-box { ... } */
+/* removed body.dark-mode #instructions-box,
+body.dark-mode #vault-box,
+body.dark-mode #modifiers-box,
+body.dark-mode #other-projects-box { ... } */
+/* removed #instructions-box h2,
+#vault-box h2,
+#modifiers-box h2,
+#other-projects-box h2 { ... } */
+/* removed body.dark-mode #instructions-box h2,
+body.dark-mode #vault-box h2,
+body.dark-mode #modifiers-box h2,
+body.dark-mode #other-projects-box h2 { ... } */
+/* removed #instructions-box p,
+#other-projects-box p { ... } */
+/* removed #instructions-box ul,
+#other-projects-box ul { ... } */
+/* removed #instructions-box li,
+#other-projects-box li { ... } */
+/* removed #instructions-box { ... } */
+/* removed #close-instructions,
+#close-vault,
+#close-modifiers,
+#close-other-projects { ... } */
+/* removed body.dark-mode #close-instructions,
+ body.dark-mode #close-vault,
+ body.dark-mode #close-modifiers,
+ body.dark-mode #close-other-projects { ... } */
+/* removed #vault-code-input { ... } */
+/* removed body.dark-mode #vault-code-input { ... } */
+/* removed #vault-submit { ... } */
+/* removed #vault-codes-section { ... } */
+/* removed body.dark-mode #vault-codes-section { ... } */
+/* removed #vault-codes-section.collapsed { ... } */
+/* removed #vault-codes-section:not(.collapsed) { ... } */
+/* removed #toggle-vault-codes { ... } */
+/* removed body.dark-mode #toggle-vault-codes { ... } */
+/* removed #vault-codes-list { ... } */
+/* removed #vault-codes-list p { ... } */
+/* removed body.dark-mode #vault-codes-list p { ... } */
+/* removed #vault-codes-list strong { ... } */
+/* removed body.dark-mode #vault-codes-list strong { ... } */
+/* removed #modifier-search-bar { ... } */
+/* removed body.dark-mode #modifier-search-bar { ... } */
+/* removed #modifiers-list { ... } */
+/* removed .modifier-item { ... } */
+/* removed .modifier-item label { ... } */
+/* removed body.dark-mode .modifier-item label { ... } */
+/* removed .modifier-description { ... } */
+/* removed body.dark-mode .modifier-description { ... } */
+/* removed #output { ... } */
+/* removed body.dark-mode #output { ... } */
+/* removed #output pre { ... } */
+/* removed #linktext { ... } */
+/* removed body.dark-mode #linktext { ... } */
+/* removed input[type="checkbox"] { ... } */
+/* removed body.dark-mode input[type="checkbox"] { ... } */
+/* removed input[type="checkbox"]:checked { ... } */
+/* removed body.dark-mode input[type="checkbox"]:checked { ... } */
+/* removed #length-controls { ... } */
+/* removed body.dark-mode #length-controls { ... } */
+/* removed #word-count-display { ... } */
+/* removed body.dark-mode #word-count-display { ... } */
+/* removed #length-slider { ... } */
+/* removed body.dark-mode #length-slider { ... } */
+/* removed #length-slider::-webkit-slider-thumb { ... } */
+/* removed body.dark-mode #length-slider::-webkit-slider-thumb { ... } */
+/* removed #length-slider::-moz-range-thumb { ... } */
+/* removed body.dark-mode #length-slider::-moz-range-thumb { ... } */
+/* removed #select-all-characters { ... } */
+/* removed .custom-character-input { ... } */
+/* removed body.dark-mode .custom-character-input { ... } */
+/* removed #custom-character-name,
+#custom-character-description { ... } */
+/* removed body.dark-mode #custom-character-name,
+body.dark-mode #custom-character-description { ... } */
+/* removed #custom-character-description { ... } */
+/* removed #add-custom-character,
+#remove-selected-custom-characters { ... } */
+/* removed #remove-selected-custom-characters { ... } */
+/* removed #remove-selected-custom-characters:hover { ... } */
+/* removed body.dark-mode #remove-selected-custom-characters { ... } */
+/* removed body.dark-mode #remove-selected-custom-characters:hover { ... } */
+/* removed #loading-overlay { ... } */
+/* removed .loader { ... } */
+/* removed @keyframes spin { ... } */
+/* removed body.dark-mode .loader { ... } */
+/* removed body.upside-down-mode #loading-overlay { ... } */
+
+#secret-qr-container {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: white;
+  padding: 10px;
+  border: 4px solid #ff0000;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+  z-index: 1000;
+  text-align: center;
+  animation: qrAppear 0.5s ease-out;
+}
+
+#secret-qr-container img {
+  width: 120px;
+  height: 120px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+#secret-qr-container span {
+  font-size: 10px;
+  font-weight: bold;
+  color: #ff0000;
+  font-family: monospace;
+}
+
+@keyframes qrAppear {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+body.dark-mode #secret-qr-container {
+  background: #2b2b3a;
+  border-color: #81C784;
+}
+
+body.dark-mode #secret-qr-container span {
+  color: #81C784;
+}
+

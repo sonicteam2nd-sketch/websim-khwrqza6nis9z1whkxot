@@ -1,0 +1,216 @@
+/* Dark Mode, Red Mode, Rainbow Mode, Upside Down Mode styles */
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background: linear-gradient(135deg, #1e1e2f, #11111b); /* Dark, professional gradient */
+  color: #e0e0e0;
+}
+
+/* Red Mode Styles (Light Mode) */
+body.red-mode:not(.dark-mode) {
+  background: radial-gradient(circle at center, #F44336, #D32F2F); /* Stronger reddish gradient */
+}
+
+/* Red Mode Styles (Dark Mode) */
+body.dark-mode.red-mode {
+    background: radial-gradient(circle at center, #8B0000, #440000); /* Darker reddish gradient for dark mode */
+}
+
+/* Rainbow Mode Styles */
+body.rainbow-mode {
+  animation: rainbowBackground 5s infinite alternate;
+  background-size: 400% 400%; /* Needed for gradient animation */
+  color: #fff; /* Ensure contrast */
+}
+
+@keyframes rainbowBackground {
+  0% { background-position: 0% 50%; background: radial-gradient(circle at center, #FF0000, #FF7F00); }
+  16% { background-position: 25% 50%; background: radial-gradient(circle at center, #FF7F00, #FFFF00); }
+  33% { background-position: 50% 50%; background: radial-gradient(circle at center, #FFFF00, #00FF00); }
+  50% { background-position: 75% 50%; background: radial-gradient(circle at center, #00FF00, #0000FF); }
+  66% { background-position: 100% 50%; background: radial-gradient(circle at center, #0000FF, #4B0082); }
+  83% { background-position: 75% 50%; background: radial-gradient(circle at center, #4B0082, #9400D3); }
+  100% { background-position: 0% 50%; background: radial-gradient(circle at center, #9400D3, #FF0000); }
+}
+
+/* Upside Down Mode */
+body.upside-down-mode {
+    transform: rotate(180deg);
+}
+
+/* Classic Mode Styles */
+body.classic-mode {
+    background: radial-gradient(circle at center, #FFE0B2 0%, #FFB74D 100%) !important;
+    color: #1a1a1a;
+}
+
+body.dark-mode.classic-mode {
+    background: radial-gradient(circle at center, #FFCC80 0%, #FB8C00 100%) !important;
+    color: #e0e0e0;
+}
+
+/* RED MODE UI OVERHAUL */
+body.red-mode h1,
+body.red-mode #main-title {
+    color: #FFEB3B; /* Bright Yellow Title for Contrast */
+}
+
+body.red-mode.dark-mode h1,
+body.red-mode.dark-mode #main-title {
+    color: #FFEE58; /* Slightly lighter yellow for dark mode contrast */
+}
+
+/* Buttons (Generate, Select All, Modals buttons) */
+body.red-mode button:not(#remove-selected-custom-characters) {
+    background-color: #333333; /* Dark background for contrast */
+    color: #FFEB3B; /* Yellow text */
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.5);
+}
+
+body.red-mode.dark-mode button:not(#remove-selected-custom-characters) {
+    background-color: #1A1A1A; /* Even darker background for dark mode */
+    color: #FFEE58; /* Yellow text */
+    box-shadow: 0px 6px 15px rgba(255, 235, 59, 0.4);
+}
+
+body.red-mode button:not(#remove-selected-custom-characters):hover {
+    background-color: #1A1A1A; /* Hover state: Darker background */
+}
+
+body.red-mode.dark-mode button:not(#remove-selected-custom-characters):hover {
+    background-color: #000000; /* Darkest hover */
+}
+
+/* Toggle Buttons (Help, Vault, Modifiers, Dark Mode Toggle) */
+body.red-mode #help-button,
+body.red-mode #dark-mode-toggle,
+body.red-mode #vault-button,
+body.red-mode #modifiers-button,
+body.red-mode #other-projects-button {
+    background-color: #333333;
+    color: #FFEB3B;
+}
+
+body.red-mode.dark-mode #help-button,
+body.red-mode.dark-mode #dark-mode-toggle,
+body.red-mode.dark-mode #vault-button,
+body.red-mode.dark-mode #modifiers-button,
+body.red-mode.dark-mode #other-projects-button {
+    background-color: #1A1A1A;
+    color: #FFEE58;
+}
+
+body.red-mode #help-button:hover,
+body.red-mode #dark-mode-toggle:hover,
+body.red-mode #vault-button:hover,
+body.red-mode #modifiers-button:hover,
+body.red-mode #other-projects-button:hover {
+    background-color: #1A1A1A;
+}
+
+body.red-mode.dark-mode #help-button:hover,
+body.red-mode.dark-mode #dark-mode-toggle:hover,
+body.red-mode.dark-mode #vault-button:hover,
+body.red-mode.dark-mode #modifiers-button:hover,
+body.red-mode.dark-mode #other-projects-button:hover {
+    background-color: #000000;
+}
+
+/* Checkboxes */
+body.red-mode input[type="checkbox"] {
+    border-color: #FFEB3B;
+}
+
+body.red-mode.dark-mode input[type="checkbox"] {
+    border-color: #FFEE58;
+}
+
+body.red-mode input[type="checkbox"]:checked {
+    background-color: #FFEB3B;
+    border-color: #FFEB3B;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+}
+
+body.red-mode.dark-mode input[type="checkbox"]:checked {
+    background-color: #FFEE58;
+    border-color: #FFEE58;
+     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+}
+
+/* Sliders and Controls */
+body.red-mode #length-controls {
+    color: #FFEB3B;
+}
+
+body.red-mode.dark-mode #length-controls {
+    color: #FFEE58;
+}
+
+body.red-mode #length-slider::-webkit-slider-thumb {
+    background: #FFEB3B;
+}
+
+body.red-mode.dark-mode #length-slider::-webkit-slider-thumb {
+    background: #FFEE58;
+}
+
+body.red-mode #length-slider::-moz-range-thumb {
+    background: #FFEB3B;
+}
+
+body.red-mode.dark-mode #length-slider::-moz-range-thumb {
+    background: #FFEE58;
+}
+
+/* Overlay Headers (H2 in modifiers/vault/instructions) */
+body.red-mode #instructions-box h2,
+body.red-mode #vault-box h2,
+body.red-mode #modifiers-box h2,
+body.red-mode #other-projects-box h2 {
+    color: #FFEB3B;
+    border-color: #333; /* Dark border for contrast */
+}
+
+body.red-mode.dark-mode #instructions-box h2,
+body.red-mode.dark-mode #vault-box h2,
+body.red-mode.dark-mode #modifiers-box h2,
+body.red-mode.dark-mode #other-projects-box h2 {
+    color: #FFEE58;
+    border-color: #1A1A1A; /* Even darker border */
+}
+
+/* Vault codes toggle link color and strong text */
+body.red-mode #toggle-vault-codes,
+body.red-mode #vault-codes-list strong {
+    color: #FFEB3B;
+}
+body.red-mode.dark-mode #toggle-vault-codes,
+body.red-mode.dark-mode #vault-codes-list strong {
+    color: #FFEE58;
+}
+
+/* Character section titles */
+body.red-mode .character-section h2 {
+    color: #FFEB3B;
+}
+body.red-mode.dark-mode .character-section h2 {
+    color: #FFEE58;
+}
+
+/* Loader spinner color */
+body.red-mode .loader {
+    border-top-color: #FFEB3B; 
+}
+body.red-mode.dark-mode .loader {
+    border-top-color: #FFEE58; 
+}
+
+/* Ensure textareas focus border color is yellow */
+body.red-mode textarea:focus {
+    border-color: #FFEB3B;
+    box-shadow: 0 4px 12px rgba(255, 235, 59, 0.5); 
+}
+body.red-mode.dark-mode textarea:focus {
+    border-color: #FFEE58;
+    box-shadow: 0 4px 12px rgba(255, 238, 88, 0.5);
+}

@@ -1,0 +1,40 @@
+export function setupOtherProjects() {
+  const otherProjectsButton = document.getElementById('other-projects-button');
+  const otherProjectsOverlay = document.getElementById('other-projects-overlay');
+  const closeOtherProjectsButton = document.getElementById('close-other-projects');
+  const otherProjectsList = document.getElementById('other-projects-list');
+
+  const projects = [
+    { name: "Smiling Critters Episode Generator", url: "https://websim.com/@RabieBubFan/smiling-critters-episode-generator" },
+    { name: "Ship Story Generator", url: "https://websim.com/@RabieBubFan/ship-story-generator" },
+    { name: "Abgerny Episode Generator", url: "https://websim.com/@RabieBubFan/abger" },
+  ];
+
+  function renderProjects() {
+    otherProjectsList.innerHTML = ''; // Clear existing list
+    projects.forEach(project => {
+      const listItem = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = project.url;
+      link.textContent = project.name;
+      link.target = "_blank"; // Open in new tab
+      listItem.appendChild(link);
+      otherProjectsList.appendChild(listItem);
+    });
+  }
+
+  otherProjectsButton.addEventListener('click', () => {
+    renderProjects(); // Render projects every time the menu is opened
+    otherProjectsOverlay.style.display = 'flex';
+  });
+
+  closeOtherProjectsButton.addEventListener('click', () => {
+    otherProjectsOverlay.style.display = 'none';
+  });
+
+  otherProjectsOverlay.addEventListener('click', (event) => {
+    if (event.target === otherProjectsOverlay) {
+      otherProjectsOverlay.style.display = 'none';
+    }
+  });
+}
